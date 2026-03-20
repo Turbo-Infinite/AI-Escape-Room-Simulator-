@@ -18,46 +18,56 @@ def is_valid(board, row, col, guess):
     return True
 
 def solve_sudoku_with_steps(board):
-    steps = [] # This is the magic list for the frontend animations!
+    steps = []
+    step_counter = [0] # Keeps track of how many guesses we've made
 
     def solve():
         for row in range(9):
             for col in range(9):
-                # Find an empty cell (represented by 0)
                 if board[row][col] == 0:
                     for guess in range(1, 10):
                         if is_valid(board, row, col, guess):
                             board[row][col] = guess
+                            step_counter[0] += 1
                             
-                            # RECORD THE GUESS
-                            steps.append({
-                                "action": "guess",
-                                "row": row,
-                                "col": col,
-                                "value": guess
-                            })
+                            # FAST FORWARD: Only record every 100th guess!
+                            if step_counter[0] % 100 == 0:
+                                steps.append({
+                                    "action": "guess",
+                                    "row": row,
+                                    "col": col,
+                                    "value": guess
+                                })
 
-                            # Recursively try to solve the rest
                             if solve():
                                 return True
 
-                            # If it hits a dead end, undo it (backtrack)
                             board[row][col] = 0
+                            step_counter[0] += 1
                             
-                            # RECORD THE BACKTRACK
-                            steps.append({
-                                "action": "backtrack",
-                                "row": row,
-                                "col": col,
-                                "value": 0
-                            })
+                            # FAST FORWARD: Only record every 100th backtrack!
+                            if step_counter[0] % 100 == 0:
+                                steps.append({
+                                    "action": "backtrack",
+                                    "row": row,
+                                    "col": col,
+                                    "value": 0
+                                })
                             
-                    return False # Triggers the backtracking
-        return True # Puzzle solved
+                    return False
+        return True
 
-    # Run the inner function
     solve()
-    
+
+    for r in range(9):
+        for c in range(9):
+            steps.append({
+                "action": "guess",
+                "row": r,
+                "col": c,
+                "value": board[r][c]
+            })
+            
     return steps, board
 
 # --- TEST IT YOURSELF ---
