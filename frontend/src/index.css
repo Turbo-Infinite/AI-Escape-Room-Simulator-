@@ -18,23 +18,32 @@ body {
 body::before {
   content: '';
   position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.08) 2px,
-    rgba(0, 0, 0, 0.08) 4px
-  );
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.08) 2px,
+      rgba(0, 0, 0, 0.08) 4px);
   pointer-events: none;
   z-index: 9999;
 }
 
 /* Scrollbar */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #0a0e0a; }
-::-webkit-scrollbar-thumb { background: #00a827; border-radius: 3px; }
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0e0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00a827;
+  border-radius: 3px;
+}
 
 /* Glowing text utility */
 .text-glow {
@@ -42,11 +51,17 @@ body::before {
 }
 
 .border-glow {
-  box-shadow: 0 0 8px #00ff41, inset 0 0 8px rgba(0,255,65,0.05);
+  box-shadow: 0 0 8px #00ff41, inset 0 0 8px rgba(0, 255, 65, 0.05);
+}
+
+/* Hardcoded Terminal Yellow to ensure it works without Tailwind config */
+.text-terminal-yellow {
+  color: #ffcc00 !important;
 }
 
 /* Input styles */
-input[type="number"], input[type="text"] {
+input[type="number"],
+input[type="text"] {
   background: #0a0e0a;
   border: 1px solid #1a3a1a;
   color: #00ff41;
@@ -55,9 +70,10 @@ input[type="number"], input[type="text"] {
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-input[type="number"]:focus, input[type="text"]:focus {
+input[type="number"]:focus,
+input[type="text"]:focus {
   border-color: #00ff41;
-  box-shadow: 0 0 8px rgba(0,255,65,0.4);
+  box-shadow: 0 0 8px rgba(0, 255, 65, 0.4);
 }
 
 /* Range slider */
@@ -88,8 +104,15 @@ input[type="range"]::-webkit-slider-thumb:hover {
 
 /* Animations */
 @keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
 }
 
 .cursor-blink::after {
@@ -98,8 +121,13 @@ input[type="range"]::-webkit-slider-thumb:hover {
 }
 
 @keyframes marquee {
-  from { transform: translateX(100%); }
-  to { transform: translateX(-100%); }
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
 }
 
 .marquee {
