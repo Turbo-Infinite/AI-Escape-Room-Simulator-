@@ -18,15 +18,15 @@ const INITIAL_BOARD = [
 
 // All cells that should be filled in for a complete solution
 const FULL_SOLUTION = [
-  [5,3,4,6,7,8,9,1,2],
-  [6,7,2,1,9,5,3,4,8],
-  [1,9,8,3,4,2,5,6,7],
-  [8,5,9,7,6,1,4,2,3],
-  [4,2,6,8,5,3,7,9,1],
-  [7,1,3,9,2,4,8,5,6],
-  [9,6,1,5,3,7,2,8,4],
-  [2,8,7,4,1,9,6,3,5],
-  [3,4,5,2,8,6,1,7,9],
+  [5, 3, 4, 6, 7, 8, 9, 1, 2],
+  [6, 7, 2, 1, 9, 5, 3, 4, 8],
+  [1, 9, 8, 3, 4, 2, 5, 6, 7],
+  [8, 5, 9, 7, 6, 1, 4, 2, 3],
+  [4, 2, 6, 8, 5, 3, 7, 9, 1],
+  [7, 1, 3, 9, 2, 4, 8, 5, 6],
+  [9, 6, 1, 5, 3, 7, 2, 8, 4],
+  [2, 8, 7, 4, 1, 9, 6, 3, 5],
+  [3, 4, 5, 2, 8, 6, 1, 7, 9],
 ];
 
 function isPreFilled(r, c) {
@@ -38,19 +38,19 @@ function isBoardSolved(board) {
 }
 
 export default function SudokuGrid({ mode, onSolve }) {
-  const [board, setBoard]         = useState(INITIAL_BOARD.map(r => [...r]));
+  const [board, setBoard] = useState(INITIAL_BOARD.map(r => [...r]));
   const [highlighted, setHighlighted] = useState(new Set()); // "r-c" cells just animated
-  const [errors, setErrors]       = useState(new Set());
+  const [errors, setErrors] = useState(new Set());
   const [isPlaying, setIsPlaying] = useState(false);
-  const [speed, setSpeed]         = useState(2);
-  const [solved, setSolved]       = useState(false);
-  const [aiSteps, setAiSteps]     = useState(null);
-  const [aiIdx, setAiIdx]         = useState(0);
-  const [loading, setLoading]     = useState(false);
+  const [speed, setSpeed] = useState(2);
+  const [solved, setSolved] = useState(false);
+  const [aiSteps, setAiSteps] = useState(null);
+  const [aiIdx, setAiIdx] = useState(0);
+  const [loading, setLoading] = useState(false);
   const [statusMsg, setStatusMsg] = useState('');
 
   const intervalRef = useRef(null);
-  const hlTimerRef  = useRef({});
+  const hlTimerRef = useRef({});
 
   useEffect(() => {
     setBoard(INITIAL_BOARD.map(r => [...r]));
@@ -70,7 +70,6 @@ export default function SudokuGrid({ mode, onSolve }) {
     setLoading(true);
     setStatusMsg('REQUESTING AI SOLVER...');
     solveSudoku(INITIAL_BOARD).then(data => {
-
       console.log("DEBUG: Data from Python is:", data);
       setAiSteps(data.steps);
       setLoading(false);
@@ -140,16 +139,16 @@ export default function SudokuGrid({ mode, onSolve }) {
   // ── Cell style ─────────────────────────────────────────────────────────────
   function cellClass(r, c) {
     const key = `${r}-${c}`;
-    const pre  = isPreFilled(r, c);
+    const pre = isPreFilled(r, c);
     const flash = highlighted.has(key);
-    const err  = errors.has(key);
+    const err = errors.has(key);
     const borderR = (r + 1) % 3 === 0 && r < 8 ? 'border-b-2 border-b-terminal-green/40' : '';
     const borderC = (c + 1) % 3 === 0 && c < 8 ? 'border-r-2 border-r-terminal-green/40' : '';
 
     let bg = 'bg-terminal-bg';
-    if (flash)  bg = 'bg-terminal-cyan/20';
-    if (err)    bg = 'bg-terminal-red/15';
-    if (pre)    bg = 'bg-terminal-panel';
+    if (flash) bg = 'bg-terminal-cyan/20';
+    if (err) bg = 'bg-terminal-red/15';
+    if (pre) bg = 'bg-terminal-panel';
 
     return `w-8 h-8 sm:w-9 sm:h-9 border border-terminal-border text-center text-sm
       flex items-center justify-center ${bg} ${borderR} ${borderC}
@@ -175,9 +174,8 @@ export default function SudokuGrid({ mode, onSolve }) {
               value={val === 0 ? '' : val}
               readOnly={mode === 'ai' || isPreFilled(r, c) || solved}
               onChange={(e) => handleInput(r, c, e.target.value)}
-              className={`${cellClass(r, c)} outline-none focus:bg-terminal-green/20 font-mono font-bold ${
-                isPreFilled(r, c) ? 'text-terminal-green' : 'text-terminal-cyan'
-              } ${errors.has(`${r}-${c}`) ? 'text-terminal-red' : ''}`}
+              className={`${cellClass(r, c)} outline-none focus:bg-terminal-green/20 font-mono font-bold ${isPreFilled(r, c) ? 'text-terminal-yellow' : 'text-terminal-cyan'
+                } ${errors.has(`${r}-${c}`) ? 'text-terminal-red' : ''}`}
             />
           ))
         )}
